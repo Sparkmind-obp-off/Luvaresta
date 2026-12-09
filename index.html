@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d32">
+  <meta name="description" content="Luvaresta Profit System — pahami HPP, harga jual, biaya marketplace, dan laba produk.">
+  <title>Luvaresta Profit System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">L</span><span><strong>luvaresta</strong><small>BUSINESS CLARITY STUDIO</small></span></a>
+    <div class="side-label">WORKSPACE</div><a class="nav-item active" href="#calculator"><span>◫</span> Profit calculator</a>
+    <div class="side-note"><span class="spark">✳</span><p>Make every business decision with clarity.</p></div>
+    <div class="sidebar-bottom"><span class="dot"></span> Offline-ready workspace<small>PROFIT SYSTEM · 0.1</small></div>
+  </aside>
+  <main id="top">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> Profit calculator</div><div class="top-actions"><span class="save-state" id="saveState">● Tersimpan di perangkat ini</span><button class="quiet-button" id="resetBtn" type="button">Atur ulang</button></div></header>
+    <section class="intro" id="calculator"><div class="eyebrow">LUVARESTA PROFIT SYSTEM <span></span> PRODUCT 01</div><h1>Know your numbers.<br><em>Grow with clarity.</em></h1><p>Hitung biaya produk, tentukan harga jual, dan lihat keuntungan sebenarnya sebelum mengambil keputusan.</p></section>
+    <section class="dashboard">
+      <div class="panel input-panel">
+        <div class="panel-heading"><div><span class="step">01 / INPUT USAHA</span><h2>Rincian produk</h2></div><span class="panel-icon">↗</span></div>
+        <label class="field full"><span>Nama produk</span><input id="productName" type="text" placeholder="Contoh: Keripik pisang original" value="Produk pertama"></label>
+        <div class="section-title">BIAYA PRODUKSI PER BATCH</div>
+        <div class="field-grid">
+          <label class="field"><span>Total bahan baku <b>Rp</b></span><input id="materials" type="number" min="0" value="120000"></label>
+          <label class="field"><span>Total kemasan <b>Rp</b></span><input id="packaging" type="number" min="0" value="20000"></label>
+          <label class="field"><span>Biaya produksi lain <b>Rp</b></span><input id="production" type="number" min="0" value="10000"></label>
+          <label class="field"><span>Hasil produk per batch <b>unit</b></span><input id="batchYield" type="number" min="1" value="10"></label>
+        </div>
+        <div class="section-title with-help">HARGA & BIAYA PENJUALAN <span>Sesuaikan dengan kanal jual Anda</span></div>
+        <div class="field-grid">
+          <label class="field"><span>Harga jual per unit <b>Rp</b></span><input id="sellingPrice" type="number" min="0" value="25000"></label>
+          <label class="field"><span>Biaya marketplace <b>%</b></span><input id="marketplacePercent" type="number" min="0" max="100" step="0.1" value="8"></label>
+          <label class="field"><span>Biaya tetap per transaksi <b>Rp</b></span><input id="marketplaceFixed" type="number" min="0" value="1000"></label>
+        </div>
+        <p class="hint">Biaya marketplace berbeda menurut platform, program, dan kategori. Masukkan angka sesuai ketentuan akun Anda.</p>
+        <div class="actions"><button class="primary-button" id="calculateBtn" type="button">Perbarui perhitungan <span>→</span></button><button class="text-button" id="exampleBtn" type="button">Muat contoh</button></div>
+        <p class="error" id="errorMessage" role="alert"></p>
+      </div>
+      <div class="results-column">
+        <div class="panel result-panel">
+          <div class="panel-heading"><div><span class="step">02 / HASIL ANALISIS</span><h2 id="resultTitle">Produk pertama</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="profit-highlight"><span>Estimasi laba bersih per unit</span><strong id="netProfit">Rp7.000</strong><div class="profit-meta"><span id="netMargin">28% margin bersih</span><span id="profitStatus">● Menguntungkan</span></div></div>
+          <div class="metric-grid"><div class="metric"><span>HPP per unit</span><strong id="hpp">Rp15.000</strong></div><div class="metric"><span>Biaya marketplace</span><strong id="marketplaceFee">Rp3.000</strong></div><div class="metric"><span>Laba kotor</span><strong id="grossProfit">Rp10.000</strong></div><div class="metric"><span>Margin kotor</span><strong id="grossMargin">40%</strong></div></div>
+          <div class="price-insight"><div><span>Harga impas estimasi</span><strong id="breakEven">Rp17.391</strong></div><span class="insight-icon">⌁</span></div>
+        </div>
+        <div class="panel breakdown-panel"><div class="panel-heading"><div><span class="step">03 / COST BREAKDOWN</span><h2>Ke mana uang mengalir</h2></div></div><div class="bar-track"><div class="bar-cost" id="costBar"></div><div class="bar-fee" id="feeBar"></div><div class="bar-profit" id="profitBar"></div></div><div class="legend"><span><i class="key-cost"></i>HPP <b id="legendCost">60%</b></span><span><i class="key-fee"></i>Biaya jual <b id="legendFee">12%</b></span><span><i class="key-profit"></i>Laba <b id="legendProfit">28%</b></span></div><p class="breakdown-note">Visualisasi pembagian setiap Rp1 dari penjualan. Persentase berubah mengikuti input Anda.</p></div>
+      </div>
+    </section>
+    <footer><span>© 2026 LUVARESTA BUSINESS CLARITY STUDIO</span><span>Clarity Behind Every Business Decision.</span></footer>
+  </main>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
